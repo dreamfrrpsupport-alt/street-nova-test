@@ -8,7 +8,7 @@ const client = new Client({
 });
 
 // ─── CONFIG ───────────────────────────────────────────────────────────────────
-const WELCOME_CHANNEL_ID = "1504208676116893849";
+const WELCOME_CHANNEL_ID = "1504211543603150939";
 const GUILD_ID           = "1504208675299000582";
 
 // URL publique de ton logo Street Nova (héberge-le sur imgur ou cdn.discordapp si besoin)
