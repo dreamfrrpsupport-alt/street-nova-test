@@ -11,9 +11,8 @@ const client = new Client({
 const WELCOME_CHANNEL_ID = "1504211543603150939";
 const GUILD_ID           = "1504208675299000582";
 
-// URL publique de ton logo Street Nova (héberge-le sur imgur ou cdn.discordapp si besoin)
-const LOGO_URL =
-  "https://i.imgur.com/REMPLACE_PAR_TON_LOGO.png"; // ← remplace par l'URL réelle du logo
+// ⚠️ Remplace par l'URL directe de ton logo Street Nova hébergé sur imgur
+const LOGO_URL = "https://imgur.com/a/i5m2lRJ";
 // ──────────────────────────────────────────────────────────────────────────────
 
 client.once("ready", () => {
@@ -21,7 +20,6 @@ client.once("ready", () => {
 });
 
 client.on("guildMemberAdd", async (member) => {
-  // Vérification : bon serveur
   if (member.guild.id !== GUILD_ID) return;
 
   const channel = member.guild.channels.cache.get(WELCOME_CHANNEL_ID);
@@ -30,64 +28,40 @@ client.on("guildMemberAdd", async (member) => {
     return;
   }
 
-  // Photo de profil du membre (512px, avec fallback sur l'avatar par défaut)
-  const avatarURL =
-    member.user.displayAvatarURL({ size: 512, extension: "png" }) ??
-    member.user.defaultAvatarURL;
-
   const embed = new EmbedBuilder()
-    // Titre principal avec le pseudo
-    .setTitle(`🌟 Bienvenue sur Street Nova, ${member.user.username} !`)
-
-    // Description avec la mention
-    .setDescription(
-      `${member} **Bienvenue !** 🎉\n\n` +
-      `Nous sommes ravis de t'accueillir dans la famille **Street Nova**.\n` +
-      `Explore le serveur et fais-toi une place parmi nous ! 🔥`
-    )
-
-    // Photo de profil du membre en grand (image principale)
-    .setImage(avatarURL)
-
-    // Photo de profil aussi en vignette (coin haut droit)
-    .setThumbnail(avatarURL)
-
-    // Couleur violet Street Nova
+    // Couleur de la bordure gauche : violet Street Nova
     .setColor(0x7B2FBE)
 
-    // Logo Street Nova en bas à droite (footer icon)
+    // Texte au dessus de l'image (comme DraftBot)
+    .setDescription(
+      `## ${member} Bienvenue !\n\n` +
+      `Heureux de t'accueillir sur **Street Nova**, ${member.user.username} ! 🔥`
+    )
+
+    // ✅ L'image GRANDE dans l'embed (comme DraftBot) = ton logo Street Nova
+    .setImage(LOGO_URL)
+
+    // Photo de profil du membre en vignette (coin haut droit)
+    .setThumbnail(
+      member.user.displayAvatarURL({ size: 512, extension: "png" })
+    )
+
+    // Footer discret
     .setFooter({
-      text: "Street Nova",
+      text: `Street Nova • Membre n°${member.guild.memberCount}`,
       iconURL: LOGO_URL,
     })
 
-    // Date d'arrivée
-    .setTimestamp()
-
-    // Champs d'info
-    .addFields(
-      {
-        name: "👤 Pseudo",
-        value: `\`${member.user.username}\``,
-        inline: true,
-      },
-      {
-        name: "📅 Compte créé le",
-        value: `<t:${Math.floor(member.user.createdTimestamp / 1000)}:D>`,
-        inline: true,
-      },
-      {
-        name: "🏠 Membres",
-        value: `Tu es le **${member.guild.memberCount}ème** membre !`,
-        inline: true,
-      }
-    );
+    .setTimestamp();
 
   try {
-    await channel.send({ content: `> ${member} vient de rejoindre le serveur !`, embeds: [embed] });
-    console.log(`✅ Message de bienvenue envoyé pour ${member.user.tag}`);
+    await channel.send({
+      content: `**Ho ! Un nouveau membre !**\n🎉 Bienvenue **${member.user.username}** 🎉!`,
+      embeds: [embed],
+    });
+    console.log(`✅ Bienvenue envoyé pour ${member.user.tag}`);
   } catch (err) {
-    console.error("❌ Erreur lors de l'envoi du message :", err);
+    console.error("❌ Erreur lors de l'envoi :", err);
   }
 });
 
